@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>Ibrahim Connect</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #080808;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      padding: 22px 18px;
+      background: #111;
+      border-bottom: 1px solid #b58b28;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo {
+      width: 45px;
+      height: 45px;
+      border: 2px solid #d6ad45;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #e3bb55;
+      font-size: 23px;
+    }
+    header h2 { margin: 0; color: #e3bb55; }
+    header small { color: #aaa; }
+    main { padding: 18px; max-width: 650px; margin: auto; }
+    .welcome {
+      background: linear-gradient(135deg,#252015,#111);
+      border: 1px solid #806321;
+      padding: 23px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+    }
+    .welcome h1 { color: #e3bb55; margin: 0 0 10px; }
+    .balance {
+      background: #171717;
+      padding: 20px;
+      border-radius: 14px;
+      margin-bottom: 22px;
+    }
+    .balance small { color: #aaa; }
+    .balance h2 { color: #e3bb55; margin: 8px 0; }
+    h3 { color: #e3bb55; }
+    .packages {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .package {
+      background: #171717;
+      border: 1px solid #444;
+      border-radius: 13px;
+      padding: 16px;
+    }
+    .package strong { font-size: 20px; }
+    .package p { color: #aaa; font-size: 13px; }
+    button {
+      background: #d6ad45;
+      border: none;
+      color: #080808;
+      font-weight: bold;
+      padding: 12px;
+      border-radius: 9px;
+      width: 100%;
+      cursor: pointer;
+    }
+    .nav {
+      display: flex;
+      gap: 8px;
+      margin: 20px 0;
+    }
+    .nav button {
+      background: #242424;
+      color: white;
+      font-size: 12px;
+    }
+    .nav button.active { background: #d6ad45; color: black; }
+    .panel {
+      background: #151515;
+      padding: 18px;
+      border-radius: 14px;
+      margin-top: 15px;
+    }
+    .history-item {
+      border-bottom: 1px solid #333;
+      padding: 12px 0;
+      color: #ddd;
+      font-size: 14px;
+    }
+    .note {
+      color: #aaa;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    footer {
+      text-align: center;
+      color: #777;
+      padding: 25px;
+      font-size: 12px;
+    }
+    @media(max-width:380px) {
+      .packages { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">◎</div>
+  <div>
+    <h2>IBRAHIM CONNECT</h2>
+    <small>Connecting People. Empowering the Future.</small>
+  </div>
+</header>
+
+<main>
+  <section class="welcome">
+    <h1>Welcome to Ibrahim Connect</h1>
+    <p>Your future connection starts here.</p>
+    <small>Fast. Simple. Connected.</small>
+  </section>
+
+  <div class="balance">
+    <small>Demo wallet balance</small>
+    <h2 id="balance">₦0.00</h2>
+    <small>This is a demonstration account.</small>
+  </div>
+
+  <div class="nav">
+    <button class="active" onclick="showTab('home',this)">Home</button>
+    <button onclick="showTab('packages',this)">Buy Data</button>
+    <button onclick="showTab('history',this)">History</button>
+    <button onclick="showTab('account',this)">Account</button>
+  </div>
+
+  <section id="home" class="panel">
+    <h3>Your Connection Dashboard</h3>
+    <p>Welcome to the Ibrahim Connect customer application.</p>
+    <button onclick="showTab('packages',document.querySelectorAll('.nav button')[1])">
+      Explore Data Packages
+    </button>
+  </section>
+
+  <section id="packages" class="panel" hidden>
+    <h3>Available Demo Packages</h3>
+    <div class="packages">
+      <div class="package">
+        <strong>500 MB</strong>
+        <p>Daily Package</p>
+        <button onclick="buy('500 MB','Daily')">Select</button>
+      </div>
+      <div class="package">
+        <strong>2 GB</strong>
+        <p>Weekly Package</p>
+        <button onclick="buy('2 GB','Weekly')">Select</button>
+      </div>
+      <div class="package">
+        <strong>5 GB</strong>
+        <p>Monthly Package</p>
+        <button onclick="buy('5 GB','Monthly')">Select</button>
+      </div>
+      <div class="package">
+        <strong>10 GB</strong>
+        <p>Monthly Package</p>
+        <button onclick="buy('10 GB','Monthly')">Select</button>
+      </div>
+    </div>
+    <p class="note">Demo only: selecting a package records a simulated order. No money is charged and no mobile data is delivered.</p>
+  </section>
+
+  <section id="history" class="panel" hidden>
+    <h3>Transaction History</h3>
+    <div id="transactions">No transactions yet.</div>
+  </section>
+
+  <section id="account" class="panel" hidden>
+    <h3>My Account</h3>
+    <p>Customer: Demo User</p>
+    <p>Service: Ibrahim Connect</p>
+    <p>Network: Not connected yet</p>
+    <p>Status: Prototype account</p>
+  </section>
+</main>
+
+<footer>
+  Ibrahim Connect © 2026<br>
+  Connecting People. Empowering the Future.
+</footer>
+
+<script>
+  let orders = [];
+
+  function showTab(tab, button) {
+    document.querySelectorAll('main section.panel').forEach(
+      section => section.hidden = true
+    );
+    document.getElementById(tab).hidden = false;
+    document.querySelectorAll('.nav button').forEach(
+      b => b.classList.remove('active')
+    );
+    button.classList.add('active');
+  }
+
+  function buy(size, duration) {
+    const order = {
+      size: size,
+      duration: duration,
+      date: new Date().toLocaleString()
+    };
+
+    orders.unshift(order);
+    document.getElementById('transactions').innerHTML =
+      orders.map(item =>
+        '<div class="history-item">' +
+        '<strong>' + item.size + '</strong> - ' +
+        item.duration + '<br><small>' +
+        item.date + '</small><br><span>Demo order recorded</span></div>'
+      ).join('');
+
+    alert('Demo order recorded! No payment was made and no data was delivered.');
+  }
+</script>
+
+</body>
+</html>
